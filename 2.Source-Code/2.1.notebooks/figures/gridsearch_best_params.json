@@ -1,0 +1,10 @@
+{
+    "RandomForest": {
+        "max_depth": null,
+        "n_estimators": 200
+    },
+    "LightGBM": {
+        "n_estimators": 200,
+        "num_leaves": 31
+    }
+}

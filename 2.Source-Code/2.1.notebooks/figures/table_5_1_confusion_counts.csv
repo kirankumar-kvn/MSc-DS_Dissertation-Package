@@ -1,0 +1,6 @@
+,tn,fp,fn,tp
+LogisticRegression,9678,305,1,16
+RandomForest,9982,1,3,14
+XGBoost,9982,1,3,14
+LightGBM,9983,0,3,14
+CatBoost,9979,4,3,14

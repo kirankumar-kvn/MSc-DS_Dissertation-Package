@@ -1,0 +1,16 @@
+{
+    "RandomForest": {
+        "best_params": {
+            "max_depth": null,
+            "n_estimators": 200
+        },
+        "best_score": 0.9999971386946352
+    },
+    "LightGBM": {
+        "best_params": {
+            "n_estimators": 200,
+            "num_leaves": 31
+        },
+        "best_score": 0.9999448520634426
+    }
+}
