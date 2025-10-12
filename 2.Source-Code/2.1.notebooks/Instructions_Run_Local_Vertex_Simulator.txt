@@ -1,0 +1,57 @@
+=======================================================
+Instructions: Run Local Vertex Simulator
+=======================================================
+
+This file contains step-by-step instructions to set up and run the Local Vertex Simulator.
+Follow the PowerShell commands, test the server using browser or Postman, and use the POST requests
+to make predictions with the trained models.
+
+ POWERSHELL COMMANDS (to be run in PowerShell)
+-------------------------------------------------------
+1. Change directory to the notebook folder
+   # Use a relative path so it works for anyone cloning the repo
+   Set-Location ".\2.Source-Code\2.1.notebooks"
+
+2. Set environment variables
+   # Do NOT hardcode secrets; prompt the user instead
+   $env:API_KEY = Read-Host -Prompt "Enter your API Key"
+   $env:MODEL_PATH = "fraud_detection_model.pkl"
+
+3. Run the Python local simulator
+   python local_vertex_simulator.py
+
+=======================================================
+BROWSER / GET COMMANDS
+-------------------------------------------------------
+# These URLs can be opened in a browser OR run in Postman to check the server
+http://127.0.0.1:8080/
+http://127.0.0.1:8080/health
+
+=======================================================
+POST REQUESTS FOR MODEL PREDICTIONS
+-------------------------------------------------------
+# Make sure to send JSON input in the body
+POST http://127.0.0.1:8080/predict_lr
+POST http://127.0.0.1:8080/predict_rf
+POST http://127.0.0.1:8080/predict_xgb
+POST http://127.0.0.1:8080/predict_lgbm
+POST http://127.0.0.1:8080/predict_catboost
+
+# Example JSON body for POST requests:
+# {
+#     "feature_1": 5.1,
+#     "feature_2": 3.5,
+#     "feature_3": 1.4,
+#     "feature_4": 0.2
+# }
+# Replace the feature names and values according to your dataset
+
+=======================================================
+NOTES / BEST PRACTICES
+-------------------------------------------------------
+1. Use relative paths wherever possible
+2. Do not commit your API_KEY or any secrets to GitHub
+3. Ensure Python and required packages are installed
+4. Follow the section headings for guidance on what to run where
+5. Make sure the local simulator is running before sending POST requests
+=======================================================
